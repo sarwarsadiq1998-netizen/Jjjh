@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOIN DRAMA</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body {
+    background: #000;
+    color: white;
+    font-family: sans-serif;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    padding: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+.card {
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card p {
+    text-align: center;
+    font-size: 13px;
+    padding: 5px;
+}
+
+button {
+    background: #ff6d00;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    margin-top: 10px;
+}
+
+#player {
+    width: 100%;
+    height: 250px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎬 XOIN DRAMA</h1>
+
+<div id="app"></div>
+
+<script>
+const tg = window.Telegram?.WebApp || {};
+
+let movies = [
+  {
+    title: "Shrek 1",
+    poster: "https://upload.wikimedia.org/wikipedia/en/3/39/Shrek.jpg",
+    link: "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+    title: "Test Video",
+    poster: "https://via.placeholder.com/300x400",
+    link: "https://www.w3schools.com/html/movie.mp4"
+  }
+];
+
+// الصفحة الرئيسية
+function renderHome() {
+    let html = `<div class="grid">`;
+
+    movies.forEach((m, i) => {
+        html += `
+        <div class="card" onclick="openMovie(${i})">
+            <img src="${m.poster}">
+            <p>${m.title}</p>
+        </div>`;
+    });
+
+    html += `</div>`;
+    document.getElementById("app").innerHTML = html;
+}
+
+// فتح فيلم
+function openMovie(i) {
+    let m = movies[i];
+
+    document.getElementById("app").innerHTML = `
+    <h2 style="text-align:center">${m.title}</h2>
+    <div id="player"></div>
+    <div style="text-align:center">
+        <button onclick="play('${m.link}')">▶ تشغيل</button><br><br>
+        <button onclick="renderHome()">⬅ رجوع</button>
+    </div>
+    `;
+}
+
+// تشغيل
+function play(link) {
+    document.getElementById("player").innerHTML =
+    `<video controls autoplay width="100%" src="${link}"></video>`;
+}
+
+renderHome();
+</script>
+
+</body>
+</html>
